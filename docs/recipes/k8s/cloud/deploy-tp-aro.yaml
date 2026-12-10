@@ -367,7 +367,7 @@ tasks:
           echo "Insecure login"
           oc login ${apiServer} -u ${uname} -p ${password} --insecure-skip-tls-verify=true
         fi
-        curl -fsSL -o /tmp/tp-scc.yaml https://${GITHUB_TOKEN}@raw.githubusercontent.com/tibco/platform-provisioner/refs/heads/main/docs/recipes/k8s/on-prem/scripts/openshift/tp-scc.yaml
+        curl -fsSL -o /tmp/tp-scc.yaml https://raw.githubusercontent.com/TIBCOSoftware/platform-provisioner/main/docs/recipes/k8s/on-prem/scripts/openshift/tp-scc.yaml
         cat /tmp/tp-scc.yaml
         kubectl apply -f /tmp/tp-scc.yaml
   - condition: ${TP_INSTALL_STORAGE_CLASS_POSTGRES}

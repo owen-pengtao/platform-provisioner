@@ -60,12 +60,21 @@ This mode is designed for the case where the user wants to run the platform-prov
 
 ### Deploy the Platform Provisioner UI
 
-Assuming we want to deploy the platform-provisioner UI as a LoadBalancer service on the local Kubernetes cluster. 
+Assuming we want to deploy the platform-provisioner UI as a LoadBalancer service on the local Kubernetes cluster.
 (Prefer to use Docker Desktop Kubernetes; for other Kubernetes clusters, use the appropriate service type.)
 
-Go to the project root directory and run the following command.
+Go to the project root directory and run the following command:
 ```bash
+unset PLATFORM_PROVISIONER_PIPELINE_REPO
 export PIPELINE_GUI_SERVICE_PORT=8080
 export PIPELINE_GUI_SERVICE_TYPE=LoadBalancer
 ./dev/platform-provisioner-install.sh
 ```
+
+After the installation completes, open http://localhost:8080 to access the Platform Provisioner UI.
+
+If you also want to install the Tekton Dashboard alongside Platform Provisioner UI, set `export PIPELINE_SKIP_TEKTON_DASHBOARD=false` before running `./dev/platform-provisioner-install.sh`, and port-forward Tekton Dashboard to a separate local port (e.g., `9097`) to avoid conflicting with port `8080`:
+```bash
+kubectl port-forward -n tekton-pipelines service/tekton-dashboard 9097:9097
+```
+Then open http://localhost:9097 to access the Tekton Dashboard.
