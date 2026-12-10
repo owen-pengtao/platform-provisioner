@@ -37,7 +37,7 @@ For more details please check the cue files in the
 ## Common parts
 
 `meta` section is used to define the global environment variables and tools that are used in the recipe. 
-* The `guiEnv` section is used to define the environment variables that are used in the platform provisioner UI. 
+* The `guiEnv` section is used to define the environment variables that are used in the platform provisioner UI. For the UI form and menu YAML format (`pp-*.yaml` and `menuContent.yaml`), see [ui-config.md](ui-config.md).
 * The `globalEnvVariable` section is used to define the environment variables that are used in the pipeline script. 
 * The `secret` section is used to get the secrets from the secret manager.
 * The `git` section is used to get recipe from the git repository.

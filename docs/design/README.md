@@ -78,3 +78,5 @@ If you also want to install the Tekton Dashboard alongside Platform Provisioner 
 kubectl port-forward -n tekton-pipelines service/tekton-dashboard 9097:9097
 ```
 Then open http://localhost:9097 to access the Tekton Dashboard.
+
+For details on how to configure the UI navigation menus (`menuContent.yaml`) and pipeline input forms (`pp-*.yaml`), see [ui-config.md](ui-config.md).
